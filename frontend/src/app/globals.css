@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --border: #334155;
+}
+
+body {
+  background: var(--bg);
+  color: #f1f5f9;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+.bid-row { background: rgba(22, 163, 74, 0.08); }
+.ask-row { background: rgba(220, 38, 38, 0.08); }
+
+.bid-bar {
+  background: rgba(22, 163, 74, 0.18);
+  height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: width 0.2s ease;
+}
+
+.ask-bar {
+  background: rgba(220, 38, 38, 0.18);
+  height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: width 0.2s ease;
+}
+
+@keyframes flash-green {
+  0% { background-color: rgba(22, 163, 74, 0.4); }
+  100% { background-color: transparent; }
+}
+
+@keyframes flash-red {
+  0% { background-color: rgba(220, 38, 38, 0.4); }
+  100% { background-color: transparent; }
+}
+
+.flash-buy { animation: flash-green 0.5s ease-out; }
+.flash-sell { animation: flash-red 0.5s ease-out; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

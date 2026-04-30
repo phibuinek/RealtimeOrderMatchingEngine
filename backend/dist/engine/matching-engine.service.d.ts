@@ -1,0 +1,30 @@
+import { OnModuleInit } from '@nestjs/common';
+import { Order, MatchResult, OrderBookSnapshot } from './types';
+export declare class MatchingEngineService implements OnModuleInit {
+    private readonly logger;
+    private readonly mutex;
+    private readonly books;
+    private globalSequence;
+    private replayBuffer;
+    private replayExpected;
+    onModuleInit(): void;
+    nextSequence(): number;
+    setSequence(seq: number): void;
+    submitOrder(order: Order): Promise<MatchResult>;
+    submitBatch(orders: Order[]): Promise<MatchResult[]>;
+    replayOrder(order: Order): Promise<MatchResult>;
+    cancelOrder(orderId: string, symbol: string): Promise<Order | null>;
+    getOrderBookSnapshot(symbol: string, depth?: number): OrderBookSnapshot;
+    getAllActiveOrders(symbol: string): Order[];
+    loadBook(symbol: string, orders: Order[]): void;
+    resetAll(): void;
+    private replayWithSequencing;
+    private drainReplayBuffer;
+    private matchOrder;
+    private matchLimitOrder;
+    private matchMarketOrder;
+    private matchAgainstLevel;
+    private finalizeOrder;
+    private getBook;
+    private createTrade;
+}
